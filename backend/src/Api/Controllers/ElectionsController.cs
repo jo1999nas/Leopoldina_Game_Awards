@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Api.Data;
 using Api.DTOs;
 using Api.Services;
@@ -7,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Api.Controllers;
 
 [Route("api/elections")]
-public class ElectionsController(ElectionService elections) : ApiControllerBase
+public class ElectionsController(ElectionService elections, VotingService voting) : ApiControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<ElectionResponse>>> GetAll([FromQuery] Guid? editionId) =>
@@ -44,4 +45,31 @@ public class ElectionsController(ElectionService elections) : ApiControllerBase
     [HttpPost("{id:guid}/refresh-options")]
     public async Task<ActionResult<ElectionResponse>> RefreshOptions(Guid id) =>
         ToActionResult(await elections.RefreshNominationOptionsAsync(id));
+
+    [Authorize]
+    [HttpGet("{id:guid}/participation")]
+    public async Task<ActionResult<ParticipationResponse>> GetParticipation(Guid id)
+    {
+        if (!TryGetUserId(out var userId))
+            return Unauthorized();
+
+        return ToActionResult(await voting.GetParticipationAsync(id, userId));
+    }
+
+    [Authorize]
+    [HttpPost("{id:guid}/vote")]
+    public async Task<ActionResult<VoteConfirmationResponse>> Vote(Guid id, VoteRequest request)
+    {
+        if (!TryGetUserId(out var userId))
+            return Unauthorized();
+
+        var result = await voting.VoteAsync(id, userId, request);
+        if (!result.Succeeded)
+            return ToActionResult(result);
+
+        return Created($"/api/elections/{id}/participation", result.Value);
+    }
+
+    private bool TryGetUserId(out Guid userId) =>
+        Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out userId);
 }

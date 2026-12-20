@@ -15,6 +15,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<CategoryAward> CategoryAwards => Set<CategoryAward>();
     public DbSet<VotingRound> VotingRounds => Set<VotingRound>();
     public DbSet<RoundOption> RoundOptions => Set<RoundOption>();
+    public DbSet<VoterParticipation> VoterParticipations => Set<VoterParticipation>();
+    public DbSet<Ballot> Ballots => Set<Ballot>();
+    public DbSet<BallotSelection> BallotSelections => Set<BallotSelection>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -87,6 +90,49 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.HasOne(x => x.Game)
                 .WithMany()
                 .HasForeignKey(x => x.GameId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+        
+        builder.Entity<VoterParticipation>(e =>
+        {
+            e.HasIndex(x => new { x.VotingRoundId, x.UserId }).IsUnique();
+            e.HasOne(x => x.VotingRound)
+                .WithMany()
+                .HasForeignKey(x => x.VotingRoundId)
+                .OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.User)
+                .WithMany()
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<Ballot>(e =>
+        {
+            // Força o uso do Guid v4 aleatório gerado em C# (evita UUID v7 sequencial do Npgsql)
+            e.Property(x => x.Id).ValueGeneratedNever();
+            e.HasAlternateKey(x => new { x.Id, x.VotingRoundId });
+            e.HasOne(x => x.VotingRound)
+                .WithMany()
+                .HasForeignKey(x => x.VotingRoundId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<BallotSelection>(e =>
+        {
+            e.HasKey(x => new { x.BallotId, x.RoundOptionId });
+            e.HasIndex(x => new { x.BallotId, x.Rank }).IsUnique();
+            e.ToTable(t => t.HasCheckConstraint("CK_BallotSelections_Rank", "\"Rank\" BETWEEN 1 AND 5"));
+
+            e.HasOne(x => x.Ballot)
+                .WithMany(b => b.Selections)
+                .HasForeignKey(x => new { x.BallotId, x.VotingRoundId })
+                .HasPrincipalKey(b => new { b.Id, b.VotingRoundId })
+                .OnDelete(DeleteBehavior.Restrict);
+
+            e.HasOne(x => x.RoundOption)
+                .WithMany()
+                .HasForeignKey(x => new { x.VotingRoundId, x.RoundOptionId })
+                .HasPrincipalKey(o => new { o.VotingRoundId, o.Id })
                 .OnDelete(DeleteBehavior.Restrict);
         });
     }

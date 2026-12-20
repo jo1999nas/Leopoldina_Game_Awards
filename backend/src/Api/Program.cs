@@ -60,6 +60,7 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<CatalogService>();
 builder.Services.AddScoped<EditionService>();
 builder.Services.AddScoped<ElectionService>();
+builder.Services.AddScoped<VotingService>();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddOpenApi();

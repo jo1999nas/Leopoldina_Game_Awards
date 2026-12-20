@@ -115,6 +115,50 @@ namespace Api.Migrations
                     b.ToTable("AwardEditions");
                 });
 
+            modelBuilder.Entity("Api.Models.Ballot", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("VotingRoundId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VotingRoundId");
+
+                    b.ToTable("Ballots");
+                });
+
+            modelBuilder.Entity("Api.Models.BallotSelection", b =>
+                {
+                    b.Property<Guid>("BallotId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("RoundOptionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<short>("Rank")
+                        .HasColumnType("smallint");
+
+                    b.Property<Guid>("VotingRoundId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("BallotId", "RoundOptionId");
+
+                    b.HasIndex("BallotId", "Rank")
+                        .IsUnique();
+
+                    b.HasIndex("BallotId", "VotingRoundId");
+
+                    b.HasIndex("VotingRoundId", "RoundOptionId");
+
+                    b.ToTable("BallotSelections", t =>
+                        {
+                            t.HasCheckConstraint("CK_BallotSelections_Rank", "\"Rank\" BETWEEN 1 AND 5");
+                        });
+                });
+
             modelBuilder.Entity("Api.Models.Category", b =>
                 {
                     b.Property<Guid>("Id")
@@ -232,14 +276,37 @@ namespace Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasAlternateKey("VotingRoundId", "Id");
-
                     b.HasIndex("GameId");
 
                     b.HasIndex("VotingRoundId", "GameId")
                         .IsUnique();
 
                     b.ToTable("RoundOptions");
+                });
+
+            modelBuilder.Entity("Api.Models.VoterParticipation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("SubmittedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("VotingRoundId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("VotingRoundId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("VoterParticipations");
                 });
 
             modelBuilder.Entity("Api.Models.VotingRound", b =>
@@ -411,6 +478,38 @@ namespace Api.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Api.Models.Ballot", b =>
+                {
+                    b.HasOne("Api.Models.VotingRound", "VotingRound")
+                        .WithMany()
+                        .HasForeignKey("VotingRoundId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("VotingRound");
+                });
+
+            modelBuilder.Entity("Api.Models.BallotSelection", b =>
+                {
+                    b.HasOne("Api.Models.Ballot", "Ballot")
+                        .WithMany("Selections")
+                        .HasForeignKey("BallotId", "VotingRoundId")
+                        .HasPrincipalKey("Id", "VotingRoundId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Api.Models.RoundOption", "RoundOption")
+                        .WithMany()
+                        .HasForeignKey("VotingRoundId", "RoundOptionId")
+                        .HasPrincipalKey("VotingRoundId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Ballot");
+
+                    b.Navigation("RoundOption");
+                });
+
             modelBuilder.Entity("Api.Models.Category", b =>
                 {
                     b.HasOne("Api.Models.Genre", "Genre")
@@ -466,6 +565,25 @@ namespace Api.Migrations
                         .IsRequired();
 
                     b.Navigation("Game");
+
+                    b.Navigation("VotingRound");
+                });
+
+            modelBuilder.Entity("Api.Models.VoterParticipation", b =>
+                {
+                    b.HasOne("Api.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Api.Models.VotingRound", "VotingRound")
+                        .WithMany()
+                        .HasForeignKey("VotingRoundId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
 
                     b.Navigation("VotingRound");
                 });
@@ -535,6 +653,11 @@ namespace Api.Migrations
             modelBuilder.Entity("Api.Models.AwardEdition", b =>
                 {
                     b.Navigation("CategoryAwards");
+                });
+
+            modelBuilder.Entity("Api.Models.Ballot", b =>
+                {
+                    b.Navigation("Selections");
                 });
 
             modelBuilder.Entity("Api.Models.CategoryAward", b =>
