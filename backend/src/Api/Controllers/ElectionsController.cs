@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Api.Controllers;
 
 [Route("api/elections")]
-public class ElectionsController(ElectionService elections, VotingService voting) : ApiControllerBase
+public class ElectionsController(ElectionService elections, VotingService voting, ResultsService results) : ApiControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<ElectionResponse>>> GetAll([FromQuery] Guid? editionId) =>
@@ -69,6 +69,20 @@ public class ElectionsController(ElectionService elections, VotingService voting
 
         return Created($"/api/elections/{id}/participation", result.Value);
     }
+
+    [Authorize(Roles = AppRoles.Admin)]
+    [HttpPost("{id:guid}/tally")]
+    public async Task<ActionResult<TallyResponse>> Tally(Guid id) =>
+        ToActionResult(await results.TallyAsync(id));
+
+    [Authorize(Roles = AppRoles.Admin)]
+    [HttpPost("{id:guid}/publish-results")]
+    public async Task<ActionResult<ElectionResponse>> PublishResults(Guid id) =>
+        ToActionResult(await results.PublishResultsAsync(id));
+
+    [HttpGet("{id:guid}/results")]
+    public async Task<ActionResult<ElectionResultsResponse>> GetResults(Guid id) =>
+        ToActionResult(await results.GetElectionResultsAsync(id));
 
     private bool TryGetUserId(out Guid userId) =>
         Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out userId);

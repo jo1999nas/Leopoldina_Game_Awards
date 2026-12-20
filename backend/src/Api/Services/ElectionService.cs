@@ -112,7 +112,7 @@ public class ElectionService(AppDbContext db, TimeProvider timeProvider)
         if (round is null)
             return ServiceResult<ElectionResponse>.Fail(ServiceError.NotFound, "Eleição não encontrada.");
 
-        if (round.Status != RoundStatus.Scheduled || now >= round.OpensAt)
+        if (round.Status != RoundStatus.Scheduled || (round.OpensAt.HasValue && now >= round.OpensAt.Value))            
             return ServiceResult<ElectionResponse>.Fail(ServiceError.Conflict, "Não é possível alterar datas após a abertura da eleição.");
 
         var scheduleError = ValidateSchedule(opensAt, closesAt, now);
@@ -136,7 +136,7 @@ public class ElectionService(AppDbContext db, TimeProvider timeProvider)
         if (round.Type != RoundType.Nomination)
             return ServiceResult<ElectionResponse>.Fail(ServiceError.InvalidInput, "Apenas eleições de indicação podem atualizar opções do catálogo.");
 
-        if (round.Status != RoundStatus.Scheduled || now >= round.OpensAt)
+        if (round.Status != RoundStatus.Scheduled || (round.OpensAt.HasValue && now >= round.OpensAt.Value))
             return ServiceResult<ElectionResponse>.Fail(ServiceError.Conflict, "As opções ficam congeladas após a abertura da eleição.");
 
         var eligibleGameIds = await GetEligibleGameIdsAsync(

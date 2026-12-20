@@ -318,10 +318,10 @@ namespace Api.Migrations
                     b.Property<Guid>("CategoryAwardId")
                         .HasColumnType("uuid");
 
-                    b.Property<DateTimeOffset>("ClosesAt")
+                    b.Property<DateTimeOffset?>("ClosesAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTimeOffset>("OpensAt")
+                    b.Property<DateTimeOffset?>("OpensAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTimeOffset?>("ResultsPublishedAt")

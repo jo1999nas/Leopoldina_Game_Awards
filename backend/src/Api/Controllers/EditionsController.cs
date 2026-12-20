@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Api.Controllers;
 
 [Route("api/editions")]
-public class EditionsController(EditionService editions) : ApiControllerBase
+public class EditionsController(EditionService editions, ResultsService results) : ApiControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<EditionResponse>>> GetAll() =>
@@ -41,4 +41,8 @@ public class EditionsController(EditionService editions) : ApiControllerBase
 
         return Created($"/api/editions/{id}", result.Value);
     }
+
+    [HttpGet("{id:guid}/results")]
+    public async Task<ActionResult<IReadOnlyList<ElectionResultsResponse>>> GetResults(Guid id) =>
+        ToActionResult(await results.GetEditionResultsAsync(id));
 }

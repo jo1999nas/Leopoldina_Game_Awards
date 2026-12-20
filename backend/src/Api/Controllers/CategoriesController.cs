@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Api.Controllers;
 
 [Route("api/categories")]
-public class CategoriesController(CatalogService catalog) : ApiControllerBase
+public class CategoriesController(CatalogService catalog, ResultsService results) : ApiControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<CategoryResponse>>> GetAll([FromQuery] bool activeOnly = false) =>
@@ -40,4 +40,8 @@ public class CategoriesController(CatalogService catalog) : ApiControllerBase
     [HttpPatch("{id:guid}/status")]
     public async Task<ActionResult<CategoryResponse>> UpdateStatus(Guid id, UpdateStatusRequest request) =>
         ToActionResult(await catalog.UpdateCategoryStatusAsync(id, request.IsActive));
+    
+    [HttpGet("{id:guid}/winners")]
+    public async Task<ActionResult<IReadOnlyList<CategoryWinnerResponse>>> GetWinners(Guid id) =>
+        ToActionResult(await results.GetCategoryWinnersAsync(id));
 }

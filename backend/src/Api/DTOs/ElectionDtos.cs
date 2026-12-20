@@ -42,8 +42,8 @@ public record ElectionResponse(
     string Type,
     string Status,
     string EffectiveStatus,
-    DateTimeOffset OpensAt,
-    DateTimeOffset ClosesAt,
+    DateTimeOffset? OpensAt,
+    DateTimeOffset? ClosesAt,
     DateTimeOffset? TalliedAt,
     DateTimeOffset? ResultsPublishedAt,
     int OptionCount);
