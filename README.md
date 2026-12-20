@@ -7,12 +7,22 @@ Plataforma de premiação de videogames com votação em duas etapas.
 
 ## Como executar
 ```bash
-cp .env.example .env   # ajuste a senha
+cp .env.example .env   # ajuste as senhas
 docker compose up --build
 ```
 - API: http://localhost:8080/api/health
 - OpenAPI: http://localhost:8080/openapi/v1.json
 - Frontend: http://localhost:5173
+
+## Banco de dados
+- O PostgreSQL utiliza dois papéis distintos, criados na primeira inicialização por `db/init/01-create-app-role.sh`:
+  - `POSTGRES_USER` (`lga`): dono do schema, usado exclusivamente pelo serviço `migrate` para aplicar migrations.
+  - `APP_DB_USER` (`lga_app`): usado pela API em tempo de execução, com privilégios mínimos (sem permissão para alterar o schema nem modificar/excluir votos).
+- As migrations rodam automaticamente no serviço *one-shot* `migrate` antes de a API subir.
+- Caso altere `POSTGRES_USER`, `POSTGRES_DB`, `APP_DB_USER` ou `APP_DB_PASSWORD` no `.env`, recrie o volume do banco para que o script de inicialização rode novamente:
+  ```bash
+  docker compose down -v
+  ```
 
 ## Testes
 ```bash

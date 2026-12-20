@@ -1,3 +1,13 @@
+x-dotnet: &dotnet
+  build:
+    context: ./backend
+    target: dev
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  working_dir: /app
+  volumes:
+    - ./backend:/app
+    - nuget:/nuget
+
 services:
   db:
     image: postgres:17-alpine
@@ -5,8 +15,11 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
+      APP_DB_USER: ${APP_DB_USER}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
     ports:
       - "127.0.0.1:5432:5432"
     healthcheck:
@@ -15,27 +28,32 @@ services:
       timeout: 3s
       retries: 10
 
+  migrate:
+    <<: *dotnet
+    command: sh -c "dotnet tool restore && dotnet ef database update --project src/Api"
+    environment:
+      HOME: /tmp
+      ConnectionStrings__Default: Host=db;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+
   api:
-    build:
-      context: ./backend
-      target: dev
-    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
-    working_dir: /app
+    <<: *dotnet
     command: dotnet watch run --project src/Api --no-launch-profile
     environment:
       HOME: /tmp
       ASPNETCORE_URLS: http://+:8080
       ASPNETCORE_ENVIRONMENT: Development
       DOTNET_USE_POLLING_FILE_WATCHER: "true"
-      ConnectionStrings__Default: Host=db;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
-    volumes:
-      - ./backend:/app
-      - nuget:/nuget
+      ConnectionStrings__Default: Host=db;Database=${POSTGRES_DB};Username=${APP_DB_USER};Password=${APP_DB_PASSWORD}
     ports:
       - "8080:8080"
     depends_on:
       db:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
   web:
     image: node:22-alpine
