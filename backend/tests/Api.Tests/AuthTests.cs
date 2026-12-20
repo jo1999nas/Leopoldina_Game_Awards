@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace Api.Tests;
 
-public class AuthTests(ApiFactory factory) : IClassFixture<ApiFactory>
-{
+[Collection("Api")]
+public class AuthTests(ApiFactory factory){
         private HttpClient CreateClientWithCookies() =>
             factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = true });
     private static async Task AttachCsrfAsync(HttpClient client)

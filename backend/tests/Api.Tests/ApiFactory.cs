@@ -35,3 +35,6 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     public new Task DisposeAsync() => base.DisposeAsync().AsTask();
 }
+
+[CollectionDefinition("Api")]
+public class ApiCollection : ICollectionFixture<ApiFactory>;
