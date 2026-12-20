@@ -26,7 +26,8 @@ docker compose up --build
 
 ## Testes
 ```bash
-docker compose run --rm --no-deps api dotnet test
+docker compose run --rm -e TEST_DB_PASSWORD="$(grep'^POSTGRES_PASSWORD=' .env | cut -d= -f2-)" api dotnet test
+
 ```
 
 ## Convenções
