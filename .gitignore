@@ -1,0 +1,20 @@
+# Ambiente (segredos)
+.env
+
+# .NET
+**/bin/
+**/obj/
+*.user
+**/TestResults/
+coverage/
+
+# Node
+**/node_modules/
+**/dist/
+
+# IDEs / SO
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
