@@ -58,6 +58,8 @@ builder.Services.AddControllers(options =>
 builder.Services.AddProblemDetails();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<CatalogService>();
+builder.Services.AddScoped<EditionService>();
+builder.Services.AddScoped<ElectionService>();
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddOpenApi();

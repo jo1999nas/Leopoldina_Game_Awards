@@ -15,6 +15,8 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         return $"Host=db;Database=lga_test;Username=lga;Password={password}";
     }
 
+    public MutableTimeProvider Clock { get; } = new();
+    
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
@@ -22,6 +24,7 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("SeedAdmin:Email", "admin@test.local");
         builder.UseSetting("SeedAdmin:UserName", "admin_test");
         builder.UseSetting("SeedAdmin:Password", "AdminPass123");
+        builder.ConfigureServices(s => s.AddSingleton<TimeProvider>(Clock));
     }
 
     public async Task InitializeAsync()
@@ -38,3 +41,11 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
 [CollectionDefinition("Api")]
 public class ApiCollection : ICollectionFixture<ApiFactory>;
+
+public class MutableTimeProvider : TimeProvider
+{
+    private DateTimeOffset? _now;
+    public override DateTimeOffset GetUtcNow() => _now ?? DateTimeOffset.UtcNow;
+    public void SetUtcNow(DateTimeOffset now) => _now = now;
+    public void Reset() => _now = null;
+}

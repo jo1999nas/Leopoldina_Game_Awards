@@ -90,6 +90,31 @@ namespace Api.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("Api.Models.AwardEdition", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Year")
+                        .IsUnique();
+
+                    b.ToTable("AwardEditions");
+                });
+
             modelBuilder.Entity("Api.Models.Category", b =>
                 {
                     b.Property<Guid>("Id")
@@ -120,6 +145,28 @@ namespace Api.Migrations
                         .IsUnique();
 
                     b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("Api.Models.CategoryAward", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("AwardEditionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CategoryId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("AwardEditionId", "CategoryId")
+                        .IsUnique();
+
+                    b.ToTable("CategoryAwards");
                 });
 
             modelBuilder.Entity("Api.Models.Game", b =>
@@ -169,6 +216,69 @@ namespace Api.Migrations
                         .IsUnique();
 
                     b.ToTable("Genres");
+                });
+
+            modelBuilder.Entity("Api.Models.RoundOption", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("GameId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("VotingRoundId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("VotingRoundId", "Id");
+
+                    b.HasIndex("GameId");
+
+                    b.HasIndex("VotingRoundId", "GameId")
+                        .IsUnique();
+
+                    b.ToTable("RoundOptions");
+                });
+
+            modelBuilder.Entity("Api.Models.VotingRound", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CategoryAwardId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("ClosesAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("OpensAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("ResultsPublishedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTimeOffset?>("TalliedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryAwardId", "Type")
+                        .IsUnique();
+
+                    b.ToTable("VotingRounds");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", b =>
@@ -311,6 +421,25 @@ namespace Api.Migrations
                     b.Navigation("Genre");
                 });
 
+            modelBuilder.Entity("Api.Models.CategoryAward", b =>
+                {
+                    b.HasOne("Api.Models.AwardEdition", "AwardEdition")
+                        .WithMany("CategoryAwards")
+                        .HasForeignKey("AwardEditionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Api.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AwardEdition");
+
+                    b.Navigation("Category");
+                });
+
             modelBuilder.Entity("Api.Models.Game", b =>
                 {
                     b.HasOne("Api.Models.Genre", "Genre")
@@ -320,6 +449,36 @@ namespace Api.Migrations
                         .IsRequired();
 
                     b.Navigation("Genre");
+                });
+
+            modelBuilder.Entity("Api.Models.RoundOption", b =>
+                {
+                    b.HasOne("Api.Models.Game", "Game")
+                        .WithMany()
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Api.Models.VotingRound", "VotingRound")
+                        .WithMany("Options")
+                        .HasForeignKey("VotingRoundId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Game");
+
+                    b.Navigation("VotingRound");
+                });
+
+            modelBuilder.Entity("Api.Models.VotingRound", b =>
+                {
+                    b.HasOne("Api.Models.CategoryAward", "CategoryAward")
+                        .WithMany("VotingRounds")
+                        .HasForeignKey("CategoryAwardId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CategoryAward");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -373,11 +532,26 @@ namespace Api.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Api.Models.AwardEdition", b =>
+                {
+                    b.Navigation("CategoryAwards");
+                });
+
+            modelBuilder.Entity("Api.Models.CategoryAward", b =>
+                {
+                    b.Navigation("VotingRounds");
+                });
+
             modelBuilder.Entity("Api.Models.Genre", b =>
                 {
                     b.Navigation("Categories");
 
                     b.Navigation("Games");
+                });
+
+            modelBuilder.Entity("Api.Models.VotingRound", b =>
+                {
+                    b.Navigation("Options");
                 });
 #pragma warning restore 612, 618
         }
