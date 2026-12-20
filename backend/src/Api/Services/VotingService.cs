@@ -26,6 +26,30 @@ public class VotingService(AppDbContext db, TimeProvider timeProvider)
                 : new ParticipationResponse(true, participation.SubmittedAt));
     }
 
+    public async Task<IReadOnlyList<ParticipationHistoryItem>> GetMyParticipationsAsync(Guid userId) =>
+        await db.VoterParticipations
+            .AsNoTracking()
+            .Where(p => p.UserId == userId)
+            .OrderByDescending(p => p.SubmittedAt)
+            .Select(p => new ParticipationHistoryItem(
+                p.VotingRoundId,
+                p.VotingRound.CategoryAward.AwardEdition.Year,
+                p.VotingRound.CategoryAward.AwardEdition.Name,
+                p.VotingRound.CategoryAward.Category.Name,
+                p.VotingRound.Type.ToString(),
+                p.SubmittedAt))
+            .ToListAsync();
+
+    public async Task<ServiceResult<ElectionStatsResponse>> GetElectionStatsAsync(Guid electionId)
+    {
+        var exists = await db.VotingRounds.AnyAsync(r => r.Id == electionId);
+        if (!exists)
+            return ServiceResult<ElectionStatsResponse>.Fail(ServiceError.NotFound, "Eleição não encontrada.");
+
+        var count = await db.VoterParticipations.CountAsync(p => p.VotingRoundId == electionId);
+        return ServiceResult<ElectionStatsResponse>.Ok(new ElectionStatsResponse(electionId, count));
+    }
+
     public async Task<ServiceResult<VoteConfirmationResponse>> VoteAsync(
         Guid electionId, Guid userId, VoteRequest request)
     {

@@ -103,6 +103,17 @@ public class VotingTests(ApiFactory factory)
             Assert.True(part.HasVoted);
             Assert.NotNull(part.SubmittedAt);
 
+            // Histórico de participações do votante
+            var history = (await voter.GetFromJsonAsync<List<ParticipationHistoryItem>>("/api/elections/my-participations"))!;
+            Assert.Contains(history, h => h.VotingRoundId == election.Id);
+
+            // Estatísticas agregadas: Voter recebe 403, Admin vê TotalParticipants = 1
+            var voterStatsRes = await voter.GetAsync($"/api/elections/{election.Id}/stats");
+            Assert.Equal(HttpStatusCode.Forbidden, voterStatsRes.StatusCode);
+
+            var adminStats = (await admin.GetFromJsonAsync<ElectionStatsResponse>($"/api/elections/{election.Id}/stats"))!;
+            Assert.Equal(1, adminStats.TotalParticipants);
+
             // 6. Voto duplicado -> 409 Conflict
             var secondVote = await voter.PostAsJsonAsync($"/api/elections/{election.Id}/vote", new VoteRequest(top5));
             Assert.Equal(HttpStatusCode.Conflict, secondVote.StatusCode);

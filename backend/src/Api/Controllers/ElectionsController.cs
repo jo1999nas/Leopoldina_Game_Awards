@@ -86,4 +86,19 @@ public class ElectionsController(ElectionService elections, VotingService voting
 
     private bool TryGetUserId(out Guid userId) =>
         Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out userId);
+
+        [Authorize]
+    [HttpGet("my-participations")]
+    public async Task<ActionResult<IReadOnlyList<ParticipationHistoryItem>>> GetMyParticipations()
+    {
+        if (!TryGetUserId(out var userId))
+            return Unauthorized();
+
+        return Ok(await voting.GetMyParticipationsAsync(userId));
+    }
+
+    [Authorize(Roles = AppRoles.Admin)]
+    [HttpGet("{id:guid}/stats")]
+    public async Task<ActionResult<ElectionStatsResponse>> GetStats(Guid id) =>
+        ToActionResult(await voting.GetElectionStatsAsync(id));
 }
