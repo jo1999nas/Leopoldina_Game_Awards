@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import { apiRequest } from '../services/api';
+import { apiRequest, refreshCsrfToken } from '../services/api';
 import type { UserResponse } from '../types/api';
 
 interface AuthContextValue {
@@ -21,7 +21,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     apiRequest<UserResponse>('/api/auth/me')
       .then(setUser)
       .catch(() => setUser(null))
-      .finally(() => setIsLoading(false));
+      .finally(() => {
+        refreshCsrfToken().catch(() => {});
+        setIsLoading(false);
+      });
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
@@ -30,6 +33,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       body: JSON.stringify({ email, password }),
     });
     setUser(logged);
+    await refreshCsrfToken();
     return logged;
   }, []);
 
@@ -39,12 +43,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       body: JSON.stringify({ userName, email, password }),
     });
     setUser(created);
+    await refreshCsrfToken();
     return created;
   }, []);
 
   const logout = useCallback(async () => {
     await apiRequest<void>('/api/auth/logout', { method: 'POST' });
     setUser(null);
+    await refreshCsrfToken();
   }, []);
 
   const isAdmin = user?.roles.includes('Admin') ?? false;

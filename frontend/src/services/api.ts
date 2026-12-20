@@ -14,12 +14,13 @@ function getCookie(name: string): string | null {
   return match ? decodeURIComponent(match[2]) : null;
 }
 
-async function ensureCsrfToken(): Promise<string> {
-  const existing = getCookie('XSRF-TOKEN');
-  if (existing) return existing;
-
+export async function refreshCsrfToken(): Promise<string> {
   await fetch('/api/auth/csrf', { credentials: 'include' });
   return getCookie('XSRF-TOKEN') ?? '';
+}
+
+async function ensureCsrfToken(): Promise<string> {
+  return getCookie('XSRF-TOKEN') ?? (await refreshCsrfToken());
 }
 
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {

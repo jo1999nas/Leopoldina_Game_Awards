@@ -9,15 +9,7 @@ import { LoginPage } from './pages/LoginPage';
 import { ParticipationsPage } from './pages/ParticipationsPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ResultsPage } from './pages/ResultsPage';
-
-function AdminPlaceholder() {
-  return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-8">
-      <h1 className="text-2xl font-bold text-amber-400">Painel Administrativo</h1>
-      <p className="mt-2 text-sm text-zinc-400">Será implementado no passo 8C.</p>
-    </div>
-  );
-}
+import { AdminPage } from './pages/AdminPage';
 
 export default function App() {
   return (
@@ -37,7 +29,7 @@ export default function App() {
             </Route>
 
             <Route element={<ProtectedRoute requireAdmin />}>
-              <Route path="/admin" element={<AdminPlaceholder />} />
+              <Route path="/admin" element={<AdminPage />} />
             </Route>
           </Route>
         </Routes>
