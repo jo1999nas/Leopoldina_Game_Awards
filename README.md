@@ -1,5 +1,7 @@
 # Leopoldina Game Awards
 
+[![CI](https://github.com/jo1999nas/Leopoldina_Game_Awards/actions/workflows/ci.yml/badge.svg)](https://github.com/jo1999nas/Leopoldina_Game_Awards/actions/workflows/ci.yml)
+
 Plataforma web Full Stack para organização de premiações de videogames com votação em duas etapas (**Indicação** e **Final**), com separação lógica entre identidade do votante e cédula, e imutabilidade dos votos garantida no banco de dados.
 
 ## Como funciona a premiação
