@@ -11,8 +11,9 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     private static string GetTestConnectionString()
     {
+        var host = Environment.GetEnvironmentVariable("TEST_DB_HOST") ?? "db";
         var password = Environment.GetEnvironmentVariable("TEST_DB_PASSWORD") ?? "change_me";
-        return $"Host=db;Database=lga_test;Username=lga;Password={password}";
+        return $"Host={host};Database=lga_test;Username=lga;Password={password}";
     }
 
     public MutableTimeProvider Clock { get; } = new();
