@@ -100,7 +100,7 @@ export function ElectionVotePage() {
           </span>
           <StatusBadge status={election.effectiveStatus} />
         </div>
-        <h1 className="mt-2 text-2xl font-bold text-amber-400">{election.categoryName}</h1>
+        <h1 className="mt-2 text-2xl font-bold text-brand-400">{election.categoryName}</h1>
         <p className="mt-2 text-xs text-zinc-400">
           Janela: {formatLocalDateTime(election.opensAt)} até {formatLocalDateTime(election.closesAt)}
         </p>
@@ -119,7 +119,7 @@ export function ElectionVotePage() {
       )}
 
       {!user && isOpen && (
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm text-amber-200">
+        <div className="rounded-xl border border-brand-500/30 bg-brand-500/10 p-5 text-sm text-brand-200">
           Faça <Link to="/login" className="font-semibold underline">login</Link> ou{' '}
           <Link to="/register" className="font-semibold underline">crie uma conta</Link> para votar nesta categoria.
         </div>
@@ -132,9 +132,9 @@ export function ElectionVotePage() {
     )}
 
       {election.effectiveStatus === 'Published' && (
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm">
+        <div className="rounded-xl border border-brand-500/30 bg-brand-500/10 p-5 text-sm">
           Os resultados desta eleição já foram publicados.{' '}
-          <Link to="/results" className="font-semibold text-amber-400 underline">
+          <Link to="/results" className="font-semibold text-brand-400 underline">
             Ver resultados
           </Link>
         </div>
@@ -160,7 +160,7 @@ export function ElectionVotePage() {
                   key={opt.id}
                   className={`flex items-center justify-between rounded-xl border p-4 transition ${
                     isSelected
-                      ? 'border-amber-500 bg-amber-500/10'
+                      ? 'border-brand-500 bg-brand-500/10'
                       : 'border-zinc-800 bg-zinc-900/50'
                   }`}
                 >
@@ -175,7 +175,7 @@ export function ElectionVotePage() {
                       type="button"
                       disabled={isSelected || (election.type === 'Nomination' && selectedIds.length >= requiredCount)}
                       onClick={() => addSelection(opt.id)}
-                      className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-amber-500 hover:text-amber-400 disabled:opacity-40 cursor-pointer"
+                      className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-brand-500 hover:text-brand-400 disabled:opacity-40 cursor-pointer"
                     >
                       {isSelected
                         ? election.type === 'Final'
@@ -193,7 +193,7 @@ export function ElectionVotePage() {
         {canVote && (
           <aside className="h-fit rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-4">
             <div>
-              <h2 className="text-lg font-semibold text-amber-400">Sua cédula</h2>
+              <h2 className="text-lg font-semibold text-brand-400">Sua cédula</h2>
               <p className="mt-1 text-xs text-zinc-400">
                 {election.type === 'Final'
                   ? 'Escolha 1 jogo campeão.'
@@ -215,7 +215,7 @@ export function ElectionVotePage() {
                     >
                       <span className="truncate">
                         {election.type === 'Nomination' && (
-                          <strong className="mr-1.5 text-amber-400">{idx + 1}º</strong>
+                          <strong className="mr-1.5 text-brand-400">{idx + 1}º</strong>
                         )}
                         {opt.gameName}
                       </span>
@@ -244,7 +244,7 @@ export function ElectionVotePage() {
               type="button"
               disabled={selectedIds.length !== requiredCount || submitting}
               onClick={handleSubmitVote}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-amber-500 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-amber-400 disabled:opacity-40 cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-brand-400 disabled:opacity-40 cursor-pointer"
             >
               <Lock className="h-4 w-4" />
               {submitting ? 'Registrando...' : 'Confirmar voto definitivo'}

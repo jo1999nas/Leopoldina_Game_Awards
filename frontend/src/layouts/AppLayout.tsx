@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   `text-sm font-medium transition-colors ${
-    isActive ? 'text-amber-400' : 'text-zinc-300 hover:text-amber-300'
+    isActive ? 'text-brand-400' : 'text-zinc-300 hover:text-brand-300'
   }`;
 
 export function AppLayout() {
@@ -21,9 +21,9 @@ export function AppLayout() {
       <header className="sticky top-0 z-20 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <Link to="/" className="flex items-center gap-2.5 font-bold tracking-tight">
-            <Trophy className="h-6 w-6 text-amber-400" />
+            <Trophy className="h-6 w-6 text-brand-400" />
             <span className="text-lg">
-              Leopoldina <span className="text-amber-400">Game Awards</span>
+              Leopoldina <span className="text-brand-400">Game Awards</span>
             </span>
           </Link>
 
@@ -47,7 +47,7 @@ export function AppLayout() {
             {user ? (
               <>
                 <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-zinc-400">
-                  <User className="h-3.5 w-3.5 text-amber-400" />
+                  <User className="h-3.5 w-3.5 text-brand-400" />
                   {user.userName}
                 </span>
                 <button
@@ -67,7 +67,7 @@ export function AppLayout() {
                 </Link>
                 <Link
                   to="/register"
-                  className="rounded-lg bg-amber-500 px-3.5 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-amber-400 transition-colors"
+                  className="rounded-lg bg-brand-500 px-3.5 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-brand-400 transition-colors"
                 >
                   Criar conta
                 </Link>
@@ -83,7 +83,7 @@ export function AppLayout() {
 
       <footer className="border-t border-zinc-900 py-6 text-center text-xs text-zinc-500">
         <span className="inline-flex items-center gap-1.5">
-          <Award className="h-3.5 w-3.5 text-amber-500/70" />
+          <Award className="h-3.5 w-3.5 text-brand-500/70" />
           Leopoldina Game Awards — Votação democrática e sigilosa
         </span>
       </footer>

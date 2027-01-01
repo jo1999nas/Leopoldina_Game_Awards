@@ -30,7 +30,7 @@ export function ResultsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-amber-400">
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-brand-400">
           <Trophy className="h-6 w-6" /> Resultados e Vencedores
         </h1>
         {editions.length > 0 && (
@@ -61,12 +61,12 @@ export function ResultsPage() {
                     key={entry.gameId}
                     className={`flex items-center justify-between rounded-lg border px-4 py-2.5 text-sm ${
                       entry.isWinner
-                        ? 'border-amber-500/60 bg-amber-500/15 text-amber-200'
+                        ? 'border-brand-500/60 bg-brand-500/15 text-brand-200'
                         : 'border-zinc-800 bg-zinc-950/60 text-zinc-300'
                     }`}
                   >
                     <span className="flex items-center gap-2 font-medium">
-                      {entry.isWinner && <Crown className="h-4 w-4 text-amber-400" />}
+                      {entry.isWinner && <Crown className="h-4 w-4 text-brand-400" />}
                       {entry.gameName}
                     </span>
                     <span className="text-xs text-zinc-400">{entry.voteCount} voto(s)</span>

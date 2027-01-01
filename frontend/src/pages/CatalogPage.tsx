@@ -37,7 +37,7 @@ export function CatalogPage() {
     <div className="space-y-10">
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-amber-400">
+          <h1 className="flex items-center gap-2 text-2xl font-bold text-brand-400">
             <Gamepad2 className="h-6 w-6" /> Catálogo de Jogos
           </h1>
           <div className="flex gap-2">
@@ -74,7 +74,7 @@ export function CatalogPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 text-xl font-bold text-amber-400">
+        <h2 className="flex items-center gap-2 text-xl font-bold text-brand-400">
           <Tag className="h-5 w-5" /> Categorias
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">

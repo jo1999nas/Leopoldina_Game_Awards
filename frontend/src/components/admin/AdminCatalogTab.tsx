@@ -79,7 +79,7 @@ export function AdminCatalogTab({ genres, games, categories, onRefresh }: Props)
 
       {/* Gêneros */}
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 space-y-4">
-        <h2 className="text-lg font-semibold text-amber-400">Gêneros</h2>
+        <h2 className="text-lg font-semibold text-brand-400">Gêneros</h2>
         <form onSubmit={handleCreateGenre} className="flex flex-wrap gap-2">
           <input
             type="text"
@@ -89,7 +89,7 @@ export function AdminCatalogTab({ genres, games, categories, onRefresh }: Props)
             onChange={(e) => setGenreName(e.target.value)}
             className="flex-1 min-w-48 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm"
           />
-          <button type="submit" className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-amber-400 cursor-pointer">
+          <button type="submit" className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-brand-400 cursor-pointer">
             Adicionar gênero
           </button>
         </form>
@@ -104,7 +104,7 @@ export function AdminCatalogTab({ genres, games, categories, onRefresh }: Props)
 
       {/* Jogos */}
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 space-y-4">
-        <h2 className="text-lg font-semibold text-amber-400">Jogos</h2>
+        <h2 className="text-lg font-semibold text-brand-400">Jogos</h2>
         <form onSubmit={handleCreateGame} className="grid gap-3 sm:grid-cols-4">
           <input
             type="text"
@@ -134,7 +134,7 @@ export function AdminCatalogTab({ genres, games, categories, onRefresh }: Props)
               <option key={g.id} value={g.id}>{g.name}</option>
             ))}
           </select>
-          <button type="submit" className="sm:col-span-4 w-fit rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-amber-400 cursor-pointer">
+          <button type="submit" className="sm:col-span-4 w-fit rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-brand-400 cursor-pointer">
             Cadastrar jogo
           </button>
         </form>
@@ -160,7 +160,7 @@ export function AdminCatalogTab({ genres, games, categories, onRefresh }: Props)
                     })
                   )
                 }
-                className="rounded-md border border-zinc-700 px-2.5 py-1 text-xs text-zinc-300 hover:border-amber-500 cursor-pointer"
+                className="rounded-md border border-zinc-700 px-2.5 py-1 text-xs text-zinc-300 hover:border-brand-500 cursor-pointer"
               >
                 {game.isActive ? 'Desativar' : 'Ativar'}
               </button>
@@ -171,7 +171,7 @@ export function AdminCatalogTab({ genres, games, categories, onRefresh }: Props)
 
       {/* Categorias */}
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 space-y-4">
-        <h2 className="text-lg font-semibold text-amber-400">Categorias</h2>
+        <h2 className="text-lg font-semibold text-brand-400">Categorias</h2>
         <form onSubmit={handleCreateCategory} className="grid gap-3 sm:grid-cols-3">
           <input
             type="text"
@@ -199,7 +199,7 @@ export function AdminCatalogTab({ genres, games, categories, onRefresh }: Props)
               <option key={g.id} value={g.id}>{g.name}</option>
             ))}
           </select>
-          <button type="submit" className="sm:col-span-3 w-fit rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-amber-400 cursor-pointer">
+          <button type="submit" className="sm:col-span-3 w-fit rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-brand-400 cursor-pointer">
             Cadastrar categoria
           </button>
         </form>
@@ -225,7 +225,7 @@ export function AdminCatalogTab({ genres, games, categories, onRefresh }: Props)
                     })
                   )
                 }
-                className="rounded-md border border-zinc-700 px-2.5 py-1 text-xs text-zinc-300 hover:border-amber-500 cursor-pointer"
+                className="rounded-md border border-zinc-700 px-2.5 py-1 text-xs text-zinc-300 hover:border-brand-500 cursor-pointer"
               >
                 {cat.isActive ? 'Desativar' : 'Ativar'}
               </button>

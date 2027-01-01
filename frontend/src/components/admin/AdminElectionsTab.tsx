@@ -77,7 +77,7 @@ export function AdminElectionsTab({ elections, onRefresh }: Props) {
                 <div className="flex items-center gap-3">
                   <span className="text-xs text-zinc-400">
                     Opções: <strong className="text-zinc-200">{el.optionCount}</strong> · Votantes:{' '}
-                    <strong className="text-amber-400">{stats[el.id] ?? 0}</strong>
+                    <strong className="text-brand-400">{stats[el.id] ?? 0}</strong>
                   </span>
                   <StatusBadge status={el.effectiveStatus} />
                 </div>
@@ -125,7 +125,7 @@ export function AdminElectionsTab({ elections, onRefresh }: Props) {
                         })
                       )
                     }
-                    className="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-amber-400 disabled:opacity-40 cursor-pointer"
+                    className="rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-brand-400 disabled:opacity-40 cursor-pointer"
                   >
                     Salvar datas
                   </button>
@@ -137,7 +137,7 @@ export function AdminElectionsTab({ elections, onRefresh }: Props) {
                           apiRequest(`/api/elections/${el.id}/refresh-options`, { method: 'POST' })
                         )
                       }
-                      className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:border-amber-500 cursor-pointer"
+                      className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:border-brand-500 cursor-pointer"
                     >
                       Atualizar opções do catálogo
                     </button>
@@ -157,7 +157,7 @@ export function AdminElectionsTab({ elections, onRefresh }: Props) {
                         setTallyPreview((prev) => ({ ...prev, [el.id]: res }));
                       })
                     }
-                    className="rounded-lg bg-amber-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-amber-400 cursor-pointer"
+                    className="rounded-lg bg-brand-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-brand-400 cursor-pointer"
                   >
                     Apurar eleição
                   </button>

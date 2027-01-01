@@ -31,12 +31,12 @@ export function HomePage() {
 
   return (
     <div className="space-y-10">
-      <section className="rounded-2xl border border-amber-500/20 bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950/20 p-8">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-amber-400">
+      <section className="rounded-2xl border border-brand-500/20 bg-gradient-to-br from-zinc-900 via-zinc-900 to-brand-950/20 p-8">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-400">
           <Trophy className="h-4 w-4" /> Premiação Oficial
         </div>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-          Leopoldina <span className="text-amber-400">Game Awards</span>
+          Leopoldina <span className="text-brand-400">Game Awards</span>
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-zinc-400">
           Vote nos melhores jogos do ano em duas etapas: primeiro indique seus favoritos em ordem de
@@ -49,7 +49,7 @@ export function HomePage() {
       ) : (
         <>
           <section className="space-y-4">
-            <h2 className="flex items-center gap-2 text-xl font-semibold text-amber-400">
+            <h2 className="flex items-center gap-2 text-xl font-semibold text-brand-400">
               <Vote className="h-5 w-5" /> Votações abertas agora
             </h2>
 
@@ -88,7 +88,7 @@ function ElectionCard({ election, hasVoted }: { election: ElectionResponse; hasV
   return (
     <Link
       to={`/elections/${election.id}`}
-      className="group flex flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 transition hover:border-amber-500/50 hover:bg-zinc-900"
+      className="group flex flex-col justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 transition hover:border-brand-500/50 hover:bg-zinc-900"
     >
       <div>
         <div className="flex items-center justify-between gap-2">
@@ -97,7 +97,7 @@ function ElectionCard({ election, hasVoted }: { election: ElectionResponse; hasV
           </span>
           <StatusBadge status={election.effectiveStatus} />
         </div>
-        <h3 className="mt-2 text-lg font-semibold text-zinc-100 group-hover:text-amber-400">
+        <h3 className="mt-2 text-lg font-semibold text-zinc-100 group-hover:text-brand-400">
           {election.categoryName}
         </h3>
         <p className="mt-1 text-xs text-zinc-400">{election.editionName}</p>

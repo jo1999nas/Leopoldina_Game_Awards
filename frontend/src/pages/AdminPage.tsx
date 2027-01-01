@@ -39,7 +39,7 @@ export function AdminPage() {
   const tabClass = (t: Tab) =>
     `rounded-lg px-4 py-2 text-sm font-medium cursor-pointer transition ${
       tab === t
-        ? 'bg-amber-500 text-zinc-950 font-semibold'
+        ? 'bg-brand-500 text-zinc-950 font-semibold'
         : 'border border-zinc-800 text-zinc-300 hover:border-zinc-700'
     }`;
 
@@ -48,7 +48,7 @@ export function AdminPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold text-amber-400">Painel Administrativo</h1>
+        <h1 className="text-2xl font-bold text-brand-400">Painel Administrativo</h1>
         <div className="flex gap-2">
           <button type="button" onClick={() => setTab('elections')} className={tabClass('elections')}>
             Eleições

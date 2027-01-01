@@ -20,7 +20,7 @@ export function ParticipationsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-amber-400">Minhas Participações</h1>
+        <h1 className="text-2xl font-bold text-brand-400">Minhas Participações</h1>
         <p className="mt-1 text-sm text-zinc-400">
           Registro de comparecimento às urnas. Por sigilo, suas escolhas não são armazenadas com sua conta.
         </p>
@@ -36,7 +36,7 @@ export function ParticipationsPage() {
             <Link
               key={item.votingRoundId}
               to={`/elections/${item.votingRoundId}`}
-              className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 hover:border-amber-500/40"
+              className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 hover:border-brand-500/40"
             >
               <div>
                 <p className="font-semibold text-zinc-100">{item.categoryName}</p>

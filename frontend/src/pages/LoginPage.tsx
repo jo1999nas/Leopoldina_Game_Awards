@@ -27,7 +27,7 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md rounded-2xl border border-zinc-800 bg-zinc-900/60 p-8">
-      <h1 className="text-2xl font-bold text-amber-400">Entrar</h1>
+      <h1 className="text-2xl font-bold text-brand-400">Entrar</h1>
       <p className="mt-1 text-sm text-zinc-400">Acesse sua conta para participar das votações.</p>
 
       {error && (
@@ -44,7 +44,7 @@ export function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
           />
         </div>
 
@@ -55,14 +55,14 @@ export function LoginPage() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm focus:border-amber-500 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-lg bg-amber-500 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-amber-400 disabled:opacity-50 cursor-pointer"
+          className="w-full rounded-lg bg-brand-500 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-brand-400 disabled:opacity-50 cursor-pointer"
         >
           {submitting ? 'Entrando...' : 'Entrar'}
         </button>
@@ -70,7 +70,7 @@ export function LoginPage() {
 
       <p className="mt-6 text-center text-sm text-zinc-400">
         Ainda não tem conta?{' '}
-        <Link to="/register" className="text-amber-400 hover:underline">
+        <Link to="/register" className="text-brand-400 hover:underline">
           Criar conta
         </Link>
       </p>

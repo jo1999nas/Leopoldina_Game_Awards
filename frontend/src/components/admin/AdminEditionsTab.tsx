@@ -82,7 +82,7 @@ export function AdminEditionsTab({ editions, categories, onRefresh }: Props) {
       )}
 
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 space-y-4">
-        <h2 className="text-lg font-semibold text-amber-400">Nova Edição</h2>
+        <h2 className="text-lg font-semibold text-brand-400">Nova Edição</h2>
         <form onSubmit={handleCreateEdition} className="grid gap-3 sm:grid-cols-3">
           <input
             type="number"
@@ -98,14 +98,14 @@ export function AdminEditionsTab({ editions, categories, onRefresh }: Props) {
             onChange={(e) => setName(e.target.value)}
             className="sm:col-span-2 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm"
           />
-          <button type="submit" className="w-fit rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-amber-400 cursor-pointer">
+          <button type="submit" className="w-fit rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-brand-400 cursor-pointer">
             Criar edição
           </button>
         </form>
       </section>
 
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 space-y-4">
-        <h2 className="text-lg font-semibold text-amber-400">Vincular Categoria à Edição</h2>
+        <h2 className="text-lg font-semibold text-brand-400">Vincular Categoria à Edição</h2>
         <form onSubmit={handleAddCategory} className="grid gap-3 sm:grid-cols-2">
           <select
             required
@@ -129,14 +129,14 @@ export function AdminEditionsTab({ editions, categories, onRefresh }: Props) {
               <option key={c.id} value={c.id}>{c.name}</option>
             ))}
           </select>
-          <button type="submit" className="w-fit rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-amber-400 cursor-pointer">
+          <button type="submit" className="w-fit rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-brand-400 cursor-pointer">
             Adicionar categoria
           </button>
         </form>
       </section>
 
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 space-y-4">
-        <h2 className="text-lg font-semibold text-amber-400">Criar Eleição de Indicação</h2>
+        <h2 className="text-lg font-semibold text-brand-400">Criar Eleição de Indicação</h2>
         <form onSubmit={handleCreateNomination} className="grid gap-3 sm:grid-cols-3">
           <select
             required
@@ -170,7 +170,7 @@ export function AdminEditionsTab({ editions, categories, onRefresh }: Props) {
             />
           </div>
           <div className="flex items-end">
-            <button type="submit" className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-amber-400 cursor-pointer">
+            <button type="submit" className="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-brand-400 cursor-pointer">
               Agendar indicação
             </button>
           </div>
