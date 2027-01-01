@@ -31,7 +31,7 @@ export function AppLayout() {
             <NavLink to="/" end className={navClass}>Início</NavLink>
             <NavLink to="/catalog" className={navClass}>Catálogo</NavLink>
             <NavLink to="/results" className={navClass}>Resultados</NavLink>
-            {user && (
+            {user && !isAdmin && (
               <NavLink to="/participations" className={navClass}>Minhas Participações</NavLink>
             )}
             {isAdmin && (

@@ -13,7 +13,7 @@ import type {
 
 export function ElectionVotePage() {
   const { id } = useParams<{ id: string }>();
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
 
   const [election, setElection] = useState<ElectionResponse | null>(null);
   const [options, setOptions] = useState<RoundOptionResponse[]>([]);
@@ -29,7 +29,7 @@ export function ElectionVotePage() {
     Promise.all([
       apiRequest<ElectionResponse>(`/api/elections/${id}`),
       apiRequest<RoundOptionResponse[]>(`/api/elections/${id}/options`),
-      user
+      user && !isAdmin
         ? apiRequest<ParticipationResponse>(`/api/elections/${id}/participation`)
         : Promise.resolve(null),
     ])
@@ -47,7 +47,7 @@ export function ElectionVotePage() {
 
   const requiredCount = election.type === 'Final' ? 1 : Math.min(5, options.length);
   const isOpen = election.effectiveStatus === 'Open';
-  const canVote = Boolean(user && isOpen && !participation?.hasVoted);
+  const canVote = Boolean(user && !isAdmin && isOpen && !participation?.hasVoted);
 
   function addSelection(optionId: string) {
     if (selectedIds.includes(optionId)) return;
@@ -124,6 +124,12 @@ export function ElectionVotePage() {
           <Link to="/register" className="font-semibold underline">crie uma conta</Link> para votar nesta categoria.
         </div>
       )}
+
+    {user && isAdmin && isOpen && (
+      <div className="rounded-xl border border-zinc-700 bg-zinc-900/80 p-5 text-sm text-zinc-300">
+        Você está conectado como <strong>Administrador</strong>. Administradores organizam a premiação e não participam das votações.
+      </div>
+    )}
 
       {election.effectiveStatus === 'Published' && (
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm">

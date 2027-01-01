@@ -50,6 +50,11 @@ builder.Services.AddAntiforgery(options =>
     options.HeaderName = "X-XSRF-TOKEN";
 });
 
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("VoterOnly", policy =>
+        policy.RequireRole(AppRoles.Voter)
+              .RequireAssertion(ctx => !ctx.User.IsInRole(AppRoles.Admin)));
+
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<AntiforgeryFilter>();

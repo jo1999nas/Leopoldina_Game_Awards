@@ -46,7 +46,7 @@ public class ElectionsController(ElectionService elections, VotingService voting
     public async Task<ActionResult<ElectionResponse>> RefreshOptions(Guid id) =>
         ToActionResult(await elections.RefreshNominationOptionsAsync(id));
 
-    [Authorize]
+    [Authorize(Policy = "VoterOnly")]
     [HttpGet("{id:guid}/participation")]
     public async Task<ActionResult<ParticipationResponse>> GetParticipation(Guid id)
     {
@@ -56,7 +56,7 @@ public class ElectionsController(ElectionService elections, VotingService voting
         return ToActionResult(await voting.GetParticipationAsync(id, userId));
     }
 
-    [Authorize]
+    [Authorize(Policy = "VoterOnly")]
     [HttpPost("{id:guid}/vote")]
     public async Task<ActionResult<VoteConfirmationResponse>> Vote(Guid id, VoteRequest request)
     {
@@ -87,7 +87,7 @@ public class ElectionsController(ElectionService elections, VotingService voting
     private bool TryGetUserId(out Guid userId) =>
         Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out userId);
 
-        [Authorize]
+    [Authorize(Policy = "VoterOnly")]
     [HttpGet("my-participations")]
     public async Task<ActionResult<IReadOnlyList<ParticipationHistoryItem>>> GetMyParticipations()
     {

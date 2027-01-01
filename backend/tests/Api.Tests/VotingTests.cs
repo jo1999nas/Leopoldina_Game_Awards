@@ -80,6 +80,13 @@ public class VotingTests(ApiFactory factory)
             // Abrir janela
             factory.Clock.SetUtcNow(t0.AddHours(1).AddMinutes(5));
 
+            // Admin não pode votar nem consultar participações pessoais -> 403 Forbidden
+            var adminVoteRes = await admin.PostAsJsonAsync($"/api/elections/{election.Id}/vote", new VoteRequest(top5));
+            Assert.Equal(HttpStatusCode.Forbidden, adminVoteRes.StatusCode);
+
+            var adminHistoryRes = await admin.GetAsync("/api/elections/my-participations");
+            Assert.Equal(HttpStatusCode.Forbidden, adminHistoryRes.StatusCode);
+
             // 2. Quantidade errada (3 em vez de 5) -> 400 Bad Request
             var wrongCount = await voter.PostAsJsonAsync($"/api/elections/{election.Id}/vote",
                 new VoteRequest(top5.Take(3).ToList()));

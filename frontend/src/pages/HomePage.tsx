@@ -7,7 +7,7 @@ import { apiRequest } from '../services/api';
 import type { ElectionResponse, ParticipationHistoryItem } from '../types/api';
 
 export function HomePage() {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const [elections, setElections] = useState<ElectionResponse[]>([]);
   const [votedIds, setVotedIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
@@ -15,7 +15,7 @@ export function HomePage() {
   useEffect(() => {
     Promise.all([
       apiRequest<ElectionResponse[]>('/api/elections'),
-      user
+      user && !isAdmin
         ? apiRequest<ParticipationHistoryItem[]>('/api/elections/my-participations')
         : Promise.resolve([]),
     ])
@@ -24,7 +24,7 @@ export function HomePage() {
         setVotedIds(new Set(parts.map((p) => p.votingRoundId)));
       })
       .finally(() => setLoading(false));
-  }, [user]);
+  }, [user, isAdmin]);
 
   const openElections = elections.filter((e) => e.effectiveStatus === 'Open');
   const otherElections = elections.filter((e) => e.effectiveStatus !== 'Open');
